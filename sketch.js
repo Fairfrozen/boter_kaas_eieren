@@ -2,13 +2,13 @@
 // 0 = leeg, 1 = speler 1 (blauw), 2 = speler 2 (rood)
 let bord = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
-// wie is er aan de beurt, speler 1 begint
+// wie is er aan de beurt
 let beurt = 1;
 
-// 0 = nog geen winnaar, 1 of 2 = die speler heeft gewonnen, 3 = gelijkspel
+// 0 = nog geen 
 let winnaar = 0;
 
-// waar het bord staat en hoe groot een vakje is
+// waar het bord staat 
 let bordX = 45;
 let bordY = 100;
 let vakGrootte = 120;
@@ -21,7 +21,7 @@ function setup() {
   // het geluid dat je hoort als je een vakje kiest
   klikGeluid = createAudio('klik.wav');
 
-  // knop om opnieuw te beginnen
+ 
   let knop = createButton('Opnieuw spelen');
   knop.mousePressed(opnieuw);
 }
@@ -46,7 +46,7 @@ function tekenTekst() {
   textAlign(CENTER, CENTER);
   textSize(26);
 
-  // bovenaan staat wie er aan de beurt is of wie er gewonnen heeft
+  // bovenaan staat wie er aan de beurt 
   if (winnaar == 1) {
     text('Speler 1 (blauw) heeft gewonnen!', width / 2, 50);
   } else if (winnaar == 2) {
@@ -79,7 +79,7 @@ function tekenBord() {
       } else {
         fill(255);
 
-        // hover: een leeg vakje krijgt een lichte kleur als de muis erop staat
+        // hover: een leeg vakje krijgt een lichte kleur 
         if (winnaar == 0 && muisOpVakje(x, y)) {
           if (beurt == 1) {
             fill(200, 225, 255);
@@ -105,7 +105,7 @@ function muisOpVakje(x, y) {
 }
 
 function mousePressed() {
-  // als het spel al klaar is kun je niks meer plaatsen
+
   if (winnaar != 0) {
     return;
   }
@@ -116,14 +116,14 @@ function mousePressed() {
       let x = bordX + kolom * vakGrootte;
       let y = bordY + rij * vakGrootte;
 
-      // alleen als er op dit vakje is geklikt en het nog leeg is
+      // alleen als er op dit vakje is
       if (muisOpVakje(x, y) && bord[nummer] == 0) {
         bord[nummer] = beurt;
         klikGeluid.play();
 
         checkWinnaar();
 
-        // als het spel nog niet klaar is, is de andere speler aan de beurt
+        // als het spel nog niet klaar is is de andere speler
         if (winnaar == 0) {
           if (beurt == 1) {
             beurt = 2;
@@ -144,12 +144,12 @@ function checkWinnaar() {
   checkDrie(3, 4, 5);
   checkDrie(6, 7, 8);
 
-  // de drie kolommen
+
   checkDrie(0, 3, 6);
   checkDrie(1, 4, 7);
   checkDrie(2, 5, 8);
 
-  // de twee diagonalen
+ 
   checkDrie(0, 4, 8);
   checkDrie(2, 4, 6);
 
